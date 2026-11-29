@@ -58,6 +58,7 @@ export default function LoginPage() {
         Login here
       </button>
       <Link href="/signup">Visit Signup page</Link>
+      <Link href="/forgotpassword">Forgot Password</Link>
     </div>
   );
 }
