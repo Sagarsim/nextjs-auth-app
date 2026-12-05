@@ -2,21 +2,21 @@ import mongoose from "mongoose";
 
 export async function connect() {
   try {
-    mongoose.connect(process.env.MONGO_URI!);
-    const connection = mongoose.connection;
+    if (mongoose.connection.readyState === 1) {
+      return;
+    }
 
-    connection.on("connected", () => {
-      console.log("MongoDB connected successfully");
-    });
+    const uri = process.env.MONGO_URI;
 
-    connection.on("error", (err) => {
-      console.log(
-        "MongoDb connection error. Please make sure MongoDB is running. " + err,
-      );
-      process.exit();
-    });
+    if (!uri) {
+      throw new Error("MONGO_URI is not defined");
+    }
+
+    await mongoose.connect(uri);
+
+    console.log("MongoDB connected successfully");
   } catch (error) {
-    console.log("MongoDB connection error.");
-    console.log(error);
+    console.error("MongoDB connection error:", error);
+    throw error;
   }
 }

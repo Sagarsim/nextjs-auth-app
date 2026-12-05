@@ -3,10 +3,9 @@ import { connect } from "@/dbConfig/dbConfig";
 import bcrypt from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";
 
-connect();
-
 export async function POST(request: NextRequest) {
   try {
+    await connect();
     const { password, token } = await request.json();
 
     //check if user exists

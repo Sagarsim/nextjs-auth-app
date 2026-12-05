@@ -3,10 +3,9 @@ import { NextRequest, NextResponse } from "next/server";
 import User from "@/models/userModel";
 import { sendEmail } from "@/helpers/mailer";
 
-connect();
-
 export async function POST(request: NextRequest) {
   try {
+    await connect();
     const { email } = await request.json();
     const user = await User.findOne({ email });
     if (!user) {
